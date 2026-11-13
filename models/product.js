@@ -11,6 +11,15 @@ const productSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    images: {
+      type: [
+        {
+          url: { type: String, required: true },
+          publicId: { type: String, default: null },
+        },
+      ],
+      default: [],
+    },
     price: {
       type: Number,
       required: [true, 'Price is required'],

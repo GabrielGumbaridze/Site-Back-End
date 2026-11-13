@@ -1,18 +1,22 @@
 import express from "express";
 import Category from "../models/category.js";
 import Product from "../models/product.js";
+import { findList } from "../utils/list.js";
 
 const router = express.Router();
 
 router.get("/", async (req, res) => {
-	const categories = await Category.find()
-		.populate("parent", "name slug")
-		.sort({ name: 1 });
+	const categories = await findList(Category, {
+		query: req.query,
+		searchFields: ["name", "slug"],
+		sort: { name: 1 },
+		populate: { path: "parent", select: "name slug" },
+	});
 	res.json(categories);
 });
 
 router.get("/:id", async (req, res) => {
-	const category = await Category.findById(req.params.id).populate("parent", "name slug");
+	const category = await Category.findById(req.params.id)	.populate("parent", "name slug");
 	if (!category) return res.status(404).json({ message: "Category not found" });
 	res.json(category);
 });

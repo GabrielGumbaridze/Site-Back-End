@@ -6,6 +6,9 @@ import { pathToFileURL } from "node:url";
 import categoryRoutes from "./routes/categories.js";
 import productRoutes from "./routes/products.js";
 import uploadRoutes from "./upload.js";
+import authRoutes from "./routes/auth.js";
+import adminRoutes from "./routes/admin.js";
+import { adminForChanges } from "./middleware/auth.js";
 
 dotenv.config();
 
@@ -61,15 +64,20 @@ app.use("/api", async (req, res, next) => {
 	next();
 });
 
-app.use("/api/categories", categoryRoutes);
-app.use("/api/products", productRoutes);
-app.use("/api/uploads", uploadRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/categories", adminForChanges, categoryRoutes);
+app.use("/api/products", adminForChanges, productRoutes);
+app.use("/api/uploads", adminForChanges, uploadRoutes);
 
 app.use((req, res) => {
 	res.status(404).json({ message: "Route not found" });
 });
 
 app.use((err, req, res, next) => {
+	if (Number.isInteger(err.status) && err.status >= 400 && err.status < 500) {
+		return res.status(err.status).json({ message: err.message });
+	}
 	if (err.name === "ValidationError") {
 		return res.status(400).json({ message: err.message });
 	}

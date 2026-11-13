@@ -1,7 +1,6 @@
-const mongoose = require('mongoose');
-const { Schema } = mongoose;
+import mongoose from "mongoose";
 
-const userSchema = new Schema(
+const userSchema = new mongoose.Schema(
   {
     name: {
       type: String,
@@ -25,8 +24,14 @@ const userSchema = new Schema(
       enum: ['customer', 'admin'],
       default: 'customer',
     },
+    isBlocked: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );
 
-module.exports = mongoose.model('User', userSchema);
+const User = mongoose.models.User || mongoose.model("User", userSchema);
+
+export default User;
