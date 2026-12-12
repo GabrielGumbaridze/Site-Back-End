@@ -10,6 +10,9 @@ import authRoutes from "./routes/auth.js";
 import adminRoutes from "./routes/admin.js";
 import { adminForChanges } from "./middleware/auth.js";
 
+const cartRoutes = require("./routes/carts");
+app.use("/api/carts", requireAuth, cartRoutes);
+
 dotenv.config();
 
 const app = express();
