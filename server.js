@@ -19,7 +19,25 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
-app.use(cors({ origin: process.env.CLIENT_URL || "*" }));
+const configuredClientOrigins = (process.env.CLIENT_URL || "")
+	.split(",")
+	.map((origin) => origin.trim())
+	.filter(Boolean);
+const allowedOrigins = new Set([
+	"http://localhost:5173",
+	"https://myidea-front-end.vercel.app",
+	...configuredClientOrigins.filter((origin) => origin !== "*"),
+]);
+const allowAnyOrigin = configuredClientOrigins.includes("*");
+app.use(cors({
+	origin(origin, callback) {
+		if (!origin || allowAnyOrigin || allowedOrigins.has(origin)) {
+			callback(null, true);
+			return;
+		}
+		callback(new Error("Not allowed by CORS"));
+	},
+}));
 app.use(express.json());
 
 // Connect to MongoDB Atlas on demand.
