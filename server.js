@@ -10,9 +10,6 @@ import authRoutes from "./routes/auth.js";
 import adminRoutes from "./routes/admin.js";
 import { adminForChanges } from "./middleware/auth.js";
 
-const cartRoutes = require("./routes/carts");
-app.use("/api/carts", requireAuth, cartRoutes);
-
 dotenv.config();
 
 const app = express();
@@ -25,6 +22,7 @@ const configuredClientOrigins = (process.env.CLIENT_URL || "")
 	.filter(Boolean);
 const allowedOrigins = new Set([
 	"http://localhost:5173",
+	"http://127.0.0.1:5173",
 	"https://myidea-front-end.vercel.app",
 	...configuredClientOrigins.filter((origin) => origin !== "*"),
 ]);
