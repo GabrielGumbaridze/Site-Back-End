@@ -24,6 +24,7 @@ const allowedOrigins = new Set([
 	"http://localhost:5173",
 	"http://127.0.0.1:5173",
 	"https://myidea-front-end.vercel.app",
+	"https://site-front-end-rust.vercel.app",
 	...configuredClientOrigins.filter((origin) => origin !== "*"),
 ]);
 const allowAnyOrigin = configuredClientOrigins.includes("*");
